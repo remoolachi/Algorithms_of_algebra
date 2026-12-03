@@ -14,8 +14,15 @@ public:
     }
 
     int pop() {
-        // TODO: Если пусто, вернуть -1. Иначе отрезать head и вернуть его value.
-        return -1;
+        if (!head){
+            return -1;
+        }
+
+        int val = head -> value;
+        head = std::move(head->next);
+
+        return val;
+
     }
 private:
     struct Node {
