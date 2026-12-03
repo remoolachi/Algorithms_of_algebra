@@ -1,0 +1,44 @@
+#include <iostream>
+#include <memory>
+#include <string>
+
+class List {
+public:
+    List() = default;
+    ~List() = default; // Деструктор по умолчанию для unique_ptr сделает всё сам
+
+    void push(int val) {
+        // TODO: Создать новый узел и переместить в него текущий head
+    }
+
+    int pop() {
+        // TODO: Если пусто, вернуть -1. Иначе отрезать head и вернуть его value.
+        return -1;
+    }
+private:
+    struct Node {
+        int value;
+        std::unique_ptr<Node> next;
+        Node(int v) : value(v), next(nullptr) {}
+    };
+    std::unique_ptr<Node> head;
+};
+
+// НЕ МЕНЯЙТЕ КОД НИЖЕ
+int main() {
+    int n;
+    if (!(std::cin >> n)) return 0;
+    List list;
+    for (int i = 0; i < n; ++i) {
+        std::string cmd;
+        std::cin >> cmd;
+        if (cmd == "PUSH") {
+            int x; std::cin >> x;
+            list.push(x);
+        } else if (cmd == "POP") {
+            int res = list.pop();
+            if (res == -1) std::cout << "EMPTY\n"; // Предполагаем, что значения положительные
+            else std::cout << res << "\n";
+        }
+    }
+}
