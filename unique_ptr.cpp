@@ -7,8 +7,10 @@ public:
     List() = default;
     ~List() = default; // Деструктор по умолчанию для unique_ptr сделает всё сам
 
-    void push(int val) {
-        // TODO: Создать новый узел и переместить в него текущий head
+    void push(int val){
+        std::unique_ptr<Node> new_node = std::make_unique<Node>(val);
+        new_node->next = std::move(head);
+        head = std::move(new_node);
     }
 
     int pop() {
